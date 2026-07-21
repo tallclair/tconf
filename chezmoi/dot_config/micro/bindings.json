@@ -2,5 +2,11 @@
     "Alt-/": "lua:comment.comment",
     "Alt-e": "command-edit:textfilter ",
     "CtrlUnderscore": "lua:comment.comment",
-    "F6": "command-edit:gorename "
+    "F6": "command-edit:gorename ",
+    "Ctrl-a": "StartOfTextToggle",
+    "Ctrl-e": "EndOfLine",
+    "Ctrl-p": "CommandMode",
+    "Home": "CursorStart",
+    "End": "CursorEnd",
+    "Alt-a": "SelectAll"
 }

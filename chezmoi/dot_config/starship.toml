@@ -2,8 +2,8 @@
 # separator = "[ │ ](separator)"
 format = """\
 [// ](separator dimmed)\
-($username${env_var.REMOTE_ALIAS}[:](separator dimmed))\
-$directory( ${env_var.SHPOOL_SESSION_NAME})\
+((${env_var.SHPOOL_SESSION_NAME} )$username${env_var.REMOTE_ALIAS}[:](separator dimmed))\
+$directory\
 ([ // ](separator dimmed)${custom.jj}${custom.git})\
 ([ // ](separator dimmed)${env_var.STARSHIP_EXTRA})\
 ([ // ](separator dimmed)$status)\
@@ -137,4 +137,4 @@ format = "[$env_value]($style)"
 [env_var.SHPOOL_SESSION_NAME]
 description = "shpoool session name"
 style = "white"
-format = '[\($env_value\)]($style)'
+format = '[\[$env_value\]]($style)'
