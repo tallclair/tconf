@@ -95,9 +95,16 @@ require_repo = true
 # Run if in a git repo AND NOT in a jj repo
 # Pure POSIX shell check confirming we are NOT in a .jj directory
 when = '''d="$PWD"; while [ -n "$d" ]; do [ -d "$d/.jj" ] && exit 1; [ "$d" = "/" ] && break; d="${d%/*}"; [ -z "$d" ] && d="/"; done; exit 0'''
-# Call starship's native modules directly for branch and state
-command = 'printf "%s%s" "$(starship module git_branch)" "$(starship module git_state)"'
-format = "$output"
+# WORKAROUND: starship < 1.24.2 can't read reftable repos (the default for new
+# repos with gLinux git), so `starship module git_branch` always shows "HEAD".
+# Ask git for the branch directly (falling back to the short commit hash when
+# detached) instead. See https://github.com/starship/starship/pull/7154.
+# TODO: Revert to `starship module git_branch` (and restore `format = "$output"`,
+# dropping `symbol`/`style`) after upgrading to starship 1.24.2 or later.
+command = 'b="$(git branch --show-current 2>/dev/null)"; [ -n "$b" ] || b="$(git rev-parse --short HEAD 2>/dev/null)"; printf "%s%s" "$b" "$(starship module git_state)"'
+symbol = "\uE0A0 "
+style = "git"
+format = "[$symbol$output]($style)"
 
 [username]
 style_user = "userhost bold"
