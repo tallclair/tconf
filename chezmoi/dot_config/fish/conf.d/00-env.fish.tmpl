@@ -12,10 +12,10 @@ end
 
 # Common aliases (functions in Fish)
 {{ range $key, $value := .env.aliases -}}
-alias {{ $key }} {{ $value | quote }}
+alias {{ $key }} {{ $value | squote }}
 {{ end -}}
 
 # Common abbreviations
 {{ range $key, $value := .env.abbreviations -}}
-abbr -a {{ $key }} {{ $value | quote }}
+abbr -a {{ $key }} {{ $value | squote }}
 {{ end -}}

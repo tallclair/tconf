@@ -23,10 +23,10 @@ alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo
 
 # Common aliases from Chezmoi data
 {{ range $key, $value := .env.aliases -}}
-alias {{ $key }}={{ $value | quote }}
+alias {{ $key }}={{ $value | squote }}
 {{ end -}}
 {{ range $key, $value := .env.abbreviations -}}
-alias {{ $key }}={{ $value | quote }}
+alias {{ $key }}={{ $value | squote }}
 {{ end -}}
 
 {{ if eq .chezmoi.os "darwin" -}}
