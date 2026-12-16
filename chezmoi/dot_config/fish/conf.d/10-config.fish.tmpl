@@ -36,6 +36,9 @@ if not set -q SSH_CLIENT; and not set -q SSH_TTY
         keychain --quiet --quick gh_tallclair google_compute_engine
         if test -f "$HOME/.keychain/$hostname-fish"
             source "$HOME/.keychain/$hostname-fish"
+            if set -q SSH_AUTH_SOCK; and test -S "$SSH_AUTH_SOCK"
+                ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/keychain.sock"
+            end
         end
     end
 end

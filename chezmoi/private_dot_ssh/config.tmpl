@@ -2,3 +2,10 @@
 {{- if stat $privSshConfig }}
 {{ include $privSshConfig }}
 {{- end }}
+
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/gh_tallclair
+  IdentityAgent ~/.ssh/keychain.sock
+  IdentitiesOnly yes
