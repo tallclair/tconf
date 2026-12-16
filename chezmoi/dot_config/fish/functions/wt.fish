@@ -1,6 +1,6 @@
-function wt --description "Run a command in a git worktree by branch name"
-    if test (count $argv) -lt 2
-        echo "Usage: wt <branch> <command...>" >&2
+function wt --description "Run a command in, or cd to, a git worktree by branch name"
+    if test (count $argv) -lt 1
+        echo "Usage: wt <branch> [command...]" >&2
         return 1
     end
 
@@ -27,5 +27,9 @@ function wt --description "Run a command in a git worktree by branch name"
         return 1
     end
 
-    fish -c 'cd -- $argv[1]; and $argv[2..]' -- $target_path $argv[2..]
+    if test (count $argv) -eq 1
+        cd -- $target_path
+    else
+        fish -c 'cd -- $argv[1]; and $argv[2..]' -- $target_path $argv[2..]
+    end
 end
